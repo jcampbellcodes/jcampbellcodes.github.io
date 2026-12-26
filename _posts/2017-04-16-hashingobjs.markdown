@@ -1,6 +1,6 @@
 ---
 layout: post
-title: C++ GAME AUDIO ENGINE PART 4 - HASHING OBJECTS
+title: "C++ game audio engine, part 4: Hashing objects"
 date: 2017-04-16 10:13:00
 description: How to encode an identifier for an object as a unique hash to avoid expensive string compares throughout an engine.
 ---

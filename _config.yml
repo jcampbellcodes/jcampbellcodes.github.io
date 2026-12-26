@@ -1,10 +1,12 @@
 # Site settings
-title: jack campbell
+title: Jack Campbell
 email: jack@jackcampbellsounds.com
-description: > # this means to ignore newlines until "baseurl:"
-  jack campbell musician
-baseurl:  # the subpath of your site, e.g. /blog/
-url:  # the base hostname & protocol for your site
+description: Danceable, fuzzy indie rock from Colorado. Listen, watch live videos, and find upcoming shows.
+baseurl: "" # the subpath of your site, e.g. /blog
+url: https://www.jackcampbellsounds.com
+
+# Post dates (and so post URLs) are in UTC, as on GitHub Pages
+timezone: UTC
 twitter_username: jc_bloops
 github_username:  jcampbellcodes
 
@@ -12,10 +14,6 @@ github_username:  jcampbellcodes
 markdown: kramdown
 
 highlighter: rouge
-
-# Pagination
-paginate: 15
-paginate_path: "/blog/page:num/"
 
 collections:
   sound_design:

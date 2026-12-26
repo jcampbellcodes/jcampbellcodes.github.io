@@ -1,6 +1,6 @@
 ---
 layout: post
-title: DEVELOPING AUDIO PROGRAMS FOR EMBEDDED LINUX, PART 2
+title: "Developing audio programs for embedded Linux, part 2"
 date: 2020-12-6 04:01:00
 description: The second in a two part series about cross-compiling an ALSA program for an ARM board and hooking up an external I2S DAC.
 ---
@@ -21,7 +21,7 @@ which are all deep topics on their own. In many instances I'm going to link to m
 post can act as a jumping board for you to get more deep on this stuff. Let's start!
 
 ### Materials
-<br>
+
 
 <figure>
   <img class="col center" src="/img/embedded_2/bbb_setup.jpg">
@@ -35,7 +35,7 @@ post can act as a jumping board for you to get more deep on this stuff. Let's st
 - Host computer (mine was on Debian Stretch but it can work with others)
 
 # Set up the Beaglebone Black
-<br>
+
 Before anything, let's quickly make sure your Beaglebone Black is functional. For simplicity, this article assumes that 
 you are using the Beaglebone-supplied Linux image on your board, but the concepts still apply if you made your own image 
 using Buildroot as described in the [last article](/2020/09/13/developingembeddedlinuxaudioapplications15.html). A fair amount
@@ -53,7 +53,7 @@ ssh debian@beaglebone.local # default password is temppwd
 > you may end up needing to start the bring up process all over.
 
 ## What's in a circuit?
-<br>
+
 Before deep diving into anything, here is a high level overview of our circuit and data flow we want to accomplish by the end of 
 this article:
 - Run our ALSA program (`booper`) on the Beaglebone
@@ -67,7 +67,7 @@ which we will configure to output the audio as I2S, so that it can talk to our b
 getting into any of that configuration: what is I2S?
 
 # Communications Protocols are Key
-<br>
+
 One thing I've found from learning embedded systems is that communication protocols are a central topic for figuring out how to build things.
 After all, an embedded system is really just a hodgepodge of isolated (usually specialized) components talking to one another -- so how
 do they do it? They send electrical data signals to one another and agree on what they are supposed to mean!
@@ -81,7 +81,7 @@ one focused on in this article, [I2S](https://hackaday.com/2019/04/18/all-you-ne
 as an audio protocol because it is simple and its tradeoffs are specially designed to work with high bandwidth (44.1kHz) stereo audio signals.
 
 ## What is I2S?
-<br>
+
 
 A solid and simple overview of I2S can be found [here](https://hackaday.com/2019/04/18/all-you-need-to-know-about-i2s/). I chose it for this project
 because it is an industry standard for digital audio transmission between ICs and is well suited to the high data rates in a stereo audio signal.
@@ -110,7 +110,7 @@ on why that is. The I2S outputs are pretty easy to get at, because they are also
 
 
 ## How do I get I2S audio out of my Beaglebone?
-<br>
+
 
 Now that we know what I2S audio is, we have to figure out how to access the I2S audio output of the Beaglebone.
 Full disclosure: since HDMI output is enabled by default on the Beaglebone, the I2S pins are actually already enabled on a factory
@@ -118,7 +118,7 @@ configured Beaglebone! But I wanted to dig into where that configuration lives a
 investigation to any embedded Linux board, or if you are setting up a BBB image from scratch using Yocto or Buildroot.
 
 # Manuevering an info search...
-<br>
+
 
 When I was initially looking around for info on how audio works on the Beaglebone, I found that it helped to directly look at
 resources about the Beaglebone's processor, the Sitara AM335x. The Beaglebone has a fair number of resources, but especially
@@ -157,7 +157,7 @@ VC3V3               P9_03               Power
 So how do we get audio out of them?
 
 # Pin Multiplexing
-<br>
+
 For a general purpose dev board like a Beaglebone, there are a ton of different ways one might want to use the pins and fairly
 limited physical space. To solve this problem, embedded SoCs will allow for the same pin to be connected in different ways
 via configuration in software via a technique called "pin multiplexing", or "muxing". The same exact physical pin can be set to
@@ -174,7 +174,7 @@ user space (as opposed to [kernel space](https://unix.stackexchange.com/question
 
 
 ### Linux Device Tree
-<br>
+
 The [Linux device tree](https://www.kernel.org/doc/html/latest/devicetree/usage-model.html) became popularized over the last decade as a way to get unneeded hardware specifics out of the Linux
 kernel and instead describe available hardware peripherals in a modular file known as a "device tree blob" loaded by the kernel
 at runtime. The source for a device tree looks a lot like C source code, and has
@@ -194,7 +194,7 @@ exposed (`dtparam`s) that are available in board-specific configuration files re
 overlays, such as `uEnv.txt` on BBB and `config.txt` on the Raspberry Pi.
 
 ## Configuring audio with the device tree
-<br>
+
 What we are mainly concerned about in this article is how we use the device tree to enable the McASP audio interface and
 mux the associated pins to be in I2S mode.
 
@@ -221,7 +221,7 @@ where it is defined. One place to delve is the docs for the sound subdir of the 
 Now let's dissect a DT overlay used in the [BBB audio cape](https://www.elinux.org/Audio_Cape_RevB).
 
 # Reserve the hardware
-<br>
+
 As explained in this [Adafruit article](https://learn.adafruit.com/introduction-to-the-beaglebone-black-device-tree/device-tree-overlays), the `exclusive-use` property of a DT node is used to restrict other device tree overlays
 from trying to use the specified sets of resources. In this case, we are saying that we want exclusive control over
 the I2S pins and `mcasp0`.
@@ -240,7 +240,7 @@ exclusive-use =
 
 
 # Mux the Pins
-<br>
+
 This part is where we use the [pinctrl subsystem device tree bindings](https://www.kernel.org/doc/Documentation/devicetree/bindings/pinctrl/pinctrl-bindings.txt) to mux the mcasp0 pins.
 
 Check out Derek Molloy's [tutorial on BBB DT and GPIOs](http://derekmolloy.ie/beaglebone/beaglebone-gpio-programming-on-arm-embedded-linux/) for some helpful charts he made for the various modes available
@@ -283,7 +283,7 @@ fragment@0 {
 {% endhighlight %}
 
 # Enable Audio Codec
-<br>
+
 One aspect of the BBB audio driver we haven't gone over in depth is the built-in audio codec [AIC31](https://www.ti.com/lit/ds/
 symlink/tlv320aic31.pdf) (analog interface chip 31), which is controlled over I2C. In the DT, we just need to make sure that its
 I2C controller is enabled. Here is an architecture diagram to show how the AIC3 and McASP port interact.
@@ -346,7 +346,7 @@ just another fragment.
 
 
 # Enable McASP
-<br>
+
 Now it's time to enable the McASP audio controller. See the TI [docs](https://git.ti.com/cgit/ti-linux-kernel/ti-linux-kernel/tree/Documentation/devicetree/bindings/sound/davinci-evm-audio.txt) for more info on what the vendor-specific fields mean.
 
 {% highlight c %}
@@ -374,7 +374,7 @@ fragment@2 {
 {% endhighlight %}
 
 # Configure a Sound Card
-<br>
+
 
 Now we need to configure a soundcard so ALSA is able to use the audio hardware we set up above.
 TI has some info about these bindings [here](https://git.ti.com/cgit/ti-linux-kernel/ti-linux-kernel/tree/Documentation/devicetree/bindings/sound/tlv320aic3x.txt). 
@@ -404,7 +404,7 @@ fragment@3 {
 
 
 # How To Enable Device Tree Overlay
-<br>
+
 
 As stated earlier, you probably won't need to be editing those files directly most of the time. The way that most users
 interact with the device tree is by "exporting" (activating) various device tree overlays at runtime. Derek Molloy has a 
@@ -416,7 +416,7 @@ choose which device tree overlays to export and which device tree parameters to 
 config.txt, depending on which platform you are using.
 
 ## Next up: Configure ALSA
-<br>
+
 
 The last software step to consider (yet another part where things could go wrong) is in the ALSA configuration.
 Now that you have the audio hardware all set up via the device tree and the sound card is available to ALSA, 
@@ -443,7 +443,7 @@ When you load up the board, you can run `aplay -l` and `aplay -L` to list the av
 whatwe configured from the device tree is available as expected.
 
 # Hooking up the Components
-<br>
+
 
 Once the software is finally set up, hooking up the I2S audio breakout is the easy part. I used the 
 [MAX98357A from Sparkfun](https://www.sparkfun.com/products/14809) for which they have a handy
@@ -492,7 +492,7 @@ a +/- connection to a speaker. Analog audio is susceptible to noise, so the shor
 From here, you can do a quick test with the built-in program on Linux, `speaker-test -t sine`.
 
 # Make a sound!
-<br>
+
 The very last part is to install our ALSA program onto the board and run it!
 
 You can deploy the program from your host to the BBB by navigating to the output

@@ -1,6 +1,6 @@
 ---
 layout: post
-title: CONVOLUTION REVERB PART 1 - OVERVIEW
+title: "Convolution reverb, part 1: Overview"
 date: 2017-06-12 11:24:00
 description: First part in a series about convolution reverb.
 ---

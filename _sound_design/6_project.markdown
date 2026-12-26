@@ -3,6 +3,7 @@ layout: post
 title: Composition
 description: DePaul University
 img: /img/deer.png
+thumb: /img/deer.png
 ---
 
 This is a collection of miscellaneous compositions I did for game jams and student projects.

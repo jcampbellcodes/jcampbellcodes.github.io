@@ -1,6 +1,6 @@
 ---
 layout: post
-title: ANATOMY OF A BARE-METAL SYNTH, PART 3
+title: "Anatomy of a bare-metal synth, part 3"
 date: 2022-05-13 04:01:00
 description: A post about the UART driver in a Daisy synth.
 ---
@@ -8,7 +8,7 @@ description: A post about the UART driver in a Daisy synth.
 This is the third part in a series about a bare metal synth. It assumes knowledge from the [the previous post](/2022/05/07/anatomyofabaremetalsynth_part2.html) about UART signals and MIDI.
 
 # Receiving UART Data on the Daisy
-<br>
+
 
 In the last post, we talked about what MIDI is (a UART signal) and the circuit involved with
 preparing the MIDI signal to be sent to the Daisy. But how do we take the output from that
@@ -55,7 +55,7 @@ listed. What does that mean? How do we tell the Daisy that we want to send a UAR
 rather than an I2C signal which is also listed for pin 15?
 
 # Multiplexing
-<br>
+
 
 The term for assigning multiple potential uses to a signal pin is "multiplexing" (or sometimes
 "muxing"). Multiplexing helps to save space. While it might be more straightforward to have a single
@@ -65,7 +65,7 @@ the space footprint of the board down.
 
 
 ### General Purpose Input/Output Pins
-<br>
+
 
 The multi-purpose pins themselves are called "General Purpose Input Output" pins, or
 GPIOs. These pins can be assigned to any of the labeled functions and internal peripherals 
@@ -74,7 +74,7 @@ configuration in our code such that pin 15 is in "USART Rx" mode, which makes it
 receive our MIDI signal. Luckily, this is handled in `libDaisy` for us.
 
 ### Daisy MIDI UART Config
-<br>
+
 
 Once we are set up to send UART to the UART pin on the Daisy, the UART/MIDI data goes through
 a driver so that it can reach our application.
@@ -142,7 +142,7 @@ GPIO pins are grouped into ports, and `Px` is a common short hand for "port X", 
 So now the pins are initialized to be in "receive MIDI" mode. Now that these pins can receive data, how do we access that data from our code?
 
 # Polled Approach
-<br>
+
 
 The simplest way to read UART data in your programs is to use a "polling"
 approach. This means that our code, which runs on the CPU, will continuously block and ask the UART register whether it has any data available. If used in a "blocking" mode,
@@ -178,7 +178,7 @@ meantime, which means it is just sitting around waiting most of the
 time. That's where the next approach comes in...
 
 # Direct Memory Access
-<br>
+
 
 To get around this approach of blocking your entire program on the CPU while waiting for data to arrive, a special peripheral exists called a
 Direct Memory Access (DMA) peripheral. This peripheral allows us to
@@ -204,7 +204,7 @@ Learn more about interrupts [here](https://learn.sparkfun.com/tutorials/processo
 ---
 
 # What does DMA look like on the Daisy?
-<br>
+
 
 The MIDI wrapper on the Daisy uses the DMA functionality of the UART wrapper rather than
 the polling method. The UART wrapper exposes a function called `StartRx`. This function
@@ -224,7 +224,7 @@ signals to the outside world that MIDI data is available.
 
 
 # Putting it into context
-<br>
+
 
 We have covered a number of important concepts in embedded development: GPIOs, multiplexing,
 interrupts, and DMA. Don't feel discouraged if some or all of these went over your head;
@@ -277,7 +277,7 @@ int main(void)
 {% endhighlight %}
 
 # Next up: Application Code
-<br>
+
 
 In the next article, we will dive deeper into the above code and show the specific handling
 that we use to respond to MIDI messages to create audio. See you there!

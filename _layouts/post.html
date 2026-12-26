@@ -5,11 +5,22 @@ layout: default
 
   <header class="post-header">
     <h1 class="post-title">{{ page.title }}</h1>
-    <p class="post-meta">{{ page.date | date: "%B %-d, %Y — %H:%M" }}{% if page.author %} • {{ page.author }}{% endif %}{% if page.meta %} • {{ page.meta }}{% endif %}</p>
+    {% if page.collection == "posts" %}<p class="post-meta">{{ page.date | date: "%B %-d, %Y" }}</p>
+    {% elsif page.collection == "sound_design" %}<p class="post-meta">{{ page.description }}</p>{% endif %}
   </header>
 
   <article class="post-content">
     {{ content }}
   </article>
+
+  {% if page.collection == "posts" %}
+  <nav class="post-nav" aria-label="More posts">
+    {% if page.previous.url %}<a href="{{ site.baseurl }}{{ page.previous.url }}"><span>Previous post</span> {{ page.previous.title }}</a>{% endif %}
+    {% if page.next.url %}<a href="{{ site.baseurl }}{{ page.next.url }}"><span>Next post</span> {{ page.next.title }}</a>{% endif %}
+    <a href="{{ site.baseurl }}/blog/">All tech posts</a>
+  </nav>
+  {% elsif page.collection == "sound_design" %}
+  <nav class="post-nav" aria-label="More projects"><a href="{{ site.baseurl }}/sound_design/">All sound design projects</a></nav>
+  {% endif %}
 
 </div>

@@ -1,6 +1,6 @@
 ---
 layout: post
-title: C++ GAME AUDIO ENGINE PART 2 - FACTORIES AND POOLS
+title: "C++ game audio engine, part 2: Factories and pools"
 date: 2017-03-20 12:49:00
 description: A useful optimization technique for systems that generate many small objects.
 ---

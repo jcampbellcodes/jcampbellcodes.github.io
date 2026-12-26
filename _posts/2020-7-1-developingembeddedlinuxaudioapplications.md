@@ -1,6 +1,6 @@
 ---
 layout: post
-title: DEVELOPING AUDIO PROGRAMS FOR EMBEDDED LINUX, PART 1
+title: "Developing audio programs for embedded Linux, part 1"
 date: 2020-7-1 04:01:00
 description: The first in a two part series about cross-compiling an ALSA program for an ARM board and hooking up an external I2S DAC.
 ---
@@ -32,12 +32,12 @@ and explain how I2S audio output on the Beaglebone works -- originally that was 
 out that stuff is quite the deep dive!
 
 UPDATE 12-5-2020: For longer term projects, using an embedded build system like Yocto or Buildroot is way easier 
-to maintain than ad-hoc cross compilation using something like Debian multiarch. See the [next post](/2020/09/12/developingembeddedlinuxaudioapplications15.html) on board bringup for 
+to maintain than ad-hoc cross compilation using something like Debian multiarch. See the [next post](/2020/09/13/developingembeddedlinuxaudioapplications15.html) on board bringup for 
 more info on that approach -- though this article still has some important background information about cross compilation
 in general.
 
 ### Materials
-<br>
+
 - Beaglebone Black
 - I2S DAC and audio amplifier. [This one from Sparkfun is cheap and works great!](https://www.sparkfun.com/products/14809)
 - Speaker (I got a 4" 8ohm speaker)
@@ -45,9 +45,9 @@ in general.
 - Host computer running Debian Stretch (I used VMWare on macOS, but a native Linux box would have been preferable :) )
 
 ### Initial Host Setup
-<br>
+
 # What is cross-compiling and why am I suggesting we do it?
-<br>
+
 In order to develop an ALSA program on a desktop computer (the "host") and have it run on an embedded device like the Beaglebone (the "target"),
 we need to set up a "cross compilation" environment, allowing you to compile your programs on your powerful host that can run on your target. 
 Note that cross compilation isn't strictly necessary to develop  applications for embedded Linux - another option is to "compile on target", 
@@ -58,7 +58,7 @@ toy program in this article, but I wanted to describe how to cross compile anyho
 work with larger audio applications. It may help to learn more about cross compiling [here](https://landley.net/writing/docs/cross-compiling.html).
 
 # Pick a host Linux distro
-<br>
+
 Before anything, you need to decide which type of host setup is best for your cross-compilation scenario.
 As it turns out, this decision is not particularly straightforward. One thing that is standard at least is that
 one will have an easier time using a Linux host -- macOS and Windows are possible as well, but when cross-compiling
@@ -92,7 +92,7 @@ and `sudo apt-get install git` to get git, which are also two things you'll need
 
 
 ## Make an ALSA Toy
-<br>
+
 Now that you are set up with a host environment, let's talk about writing a simple ALSA program that we can compile on it.
 At first, we will just compile this *on* the host, *for* the host, pretending the target doesn't exist. This gives us confidence
 that the program is actually working and producing some bloops. Check out the toy ALSA program [here](https://github.com/jcampbellcodes/alsa-sweep).
@@ -118,7 +118,7 @@ like `${CC}` for C compiler commands and `${CXX}` for C++ so that you can use th
 compile toolchain as well as your cross-compiler, which instead of `g++` will be something like `arm-linux-gnueabihf-g++`.
 
 # What does the program do?
-<br>
+
 The goal of this program in this article is just to write enough ALSA code to do something mildly amusing with audio so we have something
 to compile for our device. I chose ALSA over other Linux audio APIs because it is a prevalent and low-level API that will 
 be easy to use as an example for cross-compiling with Debian multi-arch, since you will need to install the armhf version 
@@ -169,7 +169,7 @@ If you got through this and your computer did some sounds, then you are ready to
 program for your embedded board!
 
 ## Cross Compilation
-<br>
+
 So far when building this program using the `makefile`, you have just been using the host compiler `g++` to build the program
 to run on the host machine. As threatened above, to compile for your ARM target device (Beaglebone), you will need to switch out
 `g++` with a compiler for ARMv7l Hard-Float, `arm-linux-gnueabihf-g++`. In reality, you will need more than just the compiler -- your compiler will
@@ -177,7 +177,7 @@ also need the corresponding ARM-specific headers, libraries, linker, and even de
 Luckily, Debian's multiarch support allows you to install all the tools you need in a cohesive way with only a few commands.
 
 # Which toolchain do I need?
-<br>
+
 
 Before you can set up the toolchain on your host, you need to determine the architecture of your embedded device so you can get the right tools.
 The same cross toolchain won't work, for example, for ARMv7l (armhf, armv7l) and ARMv8 (arm64, aarch64) devices. You can find out the architecture by logging
@@ -197,7 +197,7 @@ That's a long-winded way to say it's worth spending the extra time to find exact
 toolchain before diving in. 
 
 # Install the toolchain
-<br>
+
 Once you determine the relevant ARM architecture of your target, you need to get the relevant toolchain. For Beaglebone Black, as stated earlier,
 this architecture is `armhf`. On Debian, you can install multi arch support like so:
 
@@ -234,7 +234,7 @@ rather than your native system area.
 But you don't have to worry about this with ALSA specifically, so now you should be all set to cross compile this program!
 
 # Let's cross compile
-<br>
+
 With your cross compiler in place, all you need to do to compile for the Beaglebone is specify the environment variables
 to use that compiler with our make file.
 
@@ -263,7 +263,7 @@ booper: ELF 32-bit LSB shared object ARM, EABI5 version 1 (SYSV), dynamically li
 {% endhighlight %}
 
 ### What's Next
-<br>
+
 
 The next article will go into how to set up the circuit, the process for figuring out which Beaglebone pins to
 hook up to, how to configure those pins, and how to get this program running. 

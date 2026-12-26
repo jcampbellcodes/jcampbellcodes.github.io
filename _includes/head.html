@@ -1,20 +1,29 @@
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width initial-scale=1" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title>{% if page.title %}{{ page.title }}{% else %}{{ site.title }}{% endif %}</title>
-    <meta name="description" content="{{ site.description }}">
-
-    <link rel="stylesheet" href="{{ site.baseurl }}/css/main.css">
+    {% assign band = "Jack Campbell & the Head Mess" %}
+    {% assign fallback_description = "Danceable, fuzzy indie rock from Colorado. Listen, watch live videos, and find upcoming shows." %}
+    {% assign description = page.description | default: site.description | default: fallback_description | strip | escape %}
+    {% capture title %}{% if page.url == "/" or page.title == nil %}{{ band }}{% else %}{{ page.title }} | {{ band }}{% endif %}{% endcapture %}
+    <title>{{ title | escape }}</title>
+    <meta name="description" content="{{ description }}">
+    {% if page.hidden or page.collection == "sound_design" %}<meta name="robots" content="noindex">{% endif %}
     <link rel="canonical" href="{{ page.url | replace:'index.html','' | prepend: site.baseurl | prepend: site.url }}">
 
-    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.3.1/css/all.css" integrity="sha384-mzrmE5qonljUremFsqc01SB46JvROS7bZs3IO2EmfFsd15uHvIt+Y8vEf7N7fWAU" crossorigin="anonymous">
+    <meta property="og:title" content="{{ title | escape }}">
+    <meta property="og:description" content="{{ description }}">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ page.url | replace:'index.html','' | prepend: site.baseurl | prepend: site.url }}">
+    <meta property="og:image" content="{{ '/img/web/og-image.jpg' | prepend: site.baseurl | prepend: site.url }}">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="preload" href="{{ site.baseurl }}/css/fonts/otf/AvenirLTStd-Roman.otf" as="font" type="font/otf" crossorigin>
+    <link rel="stylesheet" href="{{ site.baseurl }}/css/main.css">
 
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
     <link rel="manifest" href="/site.webmanifest">
-    <meta name="msapplication-TileColor" content="#da532c">
-    <meta name="theme-color" content="#ffffff">
+    <meta name="theme-color" content="#1a0b29">
 </head>

@@ -1,6 +1,6 @@
 ---
 layout: post
-title: A USE OF VARIADIC TEMPLATES THAT I CAN STILL UNDERSTAND NEXT WEEK
+title: "A use of variadic templates that I can still understand next week"
 date: 2019-03-2 21:01:00
 description: This post discusses a case in which a dash of variadic templates resulted in more elegant library code.
 ---

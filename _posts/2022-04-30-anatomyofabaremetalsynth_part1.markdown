@@ -1,6 +1,6 @@
 ---
 layout: post
-title: ANATOMY OF A BARE-METAL SYNTH, PART 1
+title: "Anatomy of a bare-metal synth, part 1"
 date: 2022-04-30 04:01:00
 description: The first in a six part series about the components of a simple bare metal synth using the Daisy platform.
 ---
@@ -26,7 +26,7 @@ using a bare metal synth written in C++ using the [Electrosmith Daisy](https://g
 of the key concepts and subsystems you might see in a music project. 
 
 ### Prerequisites / Additional Reading
-<br>
+
 
 My hope is that these articles can serve as a starting point for some,
 but be specific enough to be practical. That said, these articles may assume some existing programming background, and some experience with analog electronics could be helpful as well. A book I highly recommend for getting a start with electronics in general (analog and some digital) is Charles Platt's 
@@ -51,7 +51,7 @@ into holes before committing to a design by soldering it together.
 
 
 ### What is "bare metal"?
-<br>
+
 
 One thing to be aware of when diving into embedded development is that there are a number of
 subcategories under that umbrella that may bring unnecessary confusion during a Google search. 
@@ -62,7 +62,7 @@ efforts.
 
 
 # Bare metal development
-<br>
+
 
 "Bare metal" is sometimes a contested term, but I use it simply to mean development
 for a microcontroller with no operating system. When developing for a bare metal system, you usually 
@@ -76,7 +76,7 @@ types of embedded development.
 While there are less guardrails in bare metal development, it also is a less distracting way to learn about embedded programming compared to the following approach.
 
 # Embedded Linux development
-<br>
+
 
 The other extreme for programming microcontrollers, opposite bare metal programming, is embedded Linux development. This entails
 building a custom Linux distribution that works with your target hardware that includes your
@@ -93,7 +93,7 @@ many of the features that Linux would have offered anyway.
 
 
 # RTOS-based Development
-<br>
+
 
 Between the extremes of "bare metal" and "OS-based" embedded programming is programming using
 an RTOS ("ar-toss"), a Real-Time Operating System, the most common of which you'll likely come
@@ -107,7 +107,7 @@ with peripherals, and then leverage FreeRTOS scheduler for the realtime function
 application.
 
 # FPGA Programming
-<br>
+
 
 The last type I'd like to mention is FPGA (field-programmable gate array) programming. This is
 a different beast than the types of development listed above, which focus on programming a 
@@ -119,7 +119,7 @@ gates on the device. FPGAs can be used to great effect in performance critical p
 If interested, check out this [Sparkfun tutorial](https://learn.sparkfun.com/tutorials/programming-an-fpga/all).
 
 ### Anatomy of a Bare Metal Synth
-<br>
+
 
 So with the above context in mind, the next few posts are going to look at a bare metal
 synth using the [Electrosmith Daisy](https://github.com/electro-smith/DaisyExamples) 

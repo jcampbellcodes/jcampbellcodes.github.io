@@ -1,0 +1,208 @@
+// Header, footer, home page and press kit.
+$page-width: 1160px;
+$gutter: 20px;
+
+img, iframe { max-width: 100%; }
+body { display: flex; flex-direction: column; min-height: 100vh; }
+main { flex: 1 0 auto; width: 100%; }
+:focus-visible { outline: 3px solid $sun-color; outline-offset: 3px; }
+
+.skip-link {
+    position: absolute;
+    left: -999px;
+    &:focus { left: $gutter; top: 8px; z-index: 60; padding: 8px 12px; background: $sun-color; color: $background-color; }
+}
+
+.site-header { background: $background-color; }
+.site-header-inner,
+.site-footer-inner {
+    box-sizing: border-box;
+    max-width: $page-width;
+    margin: 0 auto;
+    padding: 16px $gutter;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 32px;
+}
+.site-mark img { display: block; width: 120px; height: auto; }
+.site-mark .site-mark-deer { width: 52px; }
+.site-nav {
+    display: flex;
+    gap: 4px 28px;
+    a {
+        padding: 10px 0;
+        color: $text-color;
+        text-decoration: none;
+        &:hover { color: $sun-color; }
+        &[aria-current] { box-shadow: inset 0 -3px $sun-color; }
+    }
+    @media (max-width: 480px) { gap: 4px 16px; }
+}
+.site-footer {
+    background: $raised-color;
+    a { display: inline-block; padding: 8px 0; color: $text-color; }
+    nav { display: flex; flex-wrap: wrap; gap: 0 24px; }
+}
+
+// Pages and posts
+.page-content { padding: 40px 0 80px; }
+.post-header { margin-bottom: 40px; }
+.post-title { font-size: clamp(32px, 6vw, 52px); letter-spacing: -0.02em; line-height: 1.05; }
+.post-description { margin: 16px 0 0; font-size: 20px; line-height: 1.5; color: $muted-color; }
+.post-meta { margin: 6px 0 8px; font-size: $small-font-size; color: $muted-color; }
+.post-content {
+    h1, h2 { margin: 56px 0 20px; font-size: 32px; }
+    h3 { margin: 32px 0 12px; font-size: 23px; }
+    h4 { margin: 24px 0 8px; font-size: 19px; }
+}
+.post-list {
+    margin: 0;
+    list-style: none;
+    > li { margin-bottom: 40px; }
+    h2 { font-size: 23px; }
+    h2 a { text-decoration: none; &:hover { text-decoration: underline; } }
+    p { margin-bottom: 0; }
+}
+
+// Home
+.hero {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    height: clamp(460px, 78vh, 820px);
+    overflow: hidden;
+    background: #000;
+}
+.hero-photo { position: absolute; width: 100%; height: 100%; object-fit: cover; object-position: 62% 25%; }
+.hero::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: 0; height: 70%;
+    background: linear-gradient(to top, $background-color, rgba(26, 11, 41, 0));
+}
+.hero-copy {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: $page-width;
+    margin: 0 auto;
+    padding: 0 $gutter 40px;
+    box-sizing: border-box;
+    h1 img { display: block; width: clamp(240px, 40vw, 480px); height: auto; }
+}
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 0 0; }
+.button {
+    padding: 15px 22px 11px;
+    border: 2px solid $sun-color;
+    background: $sun-color;
+    color: $background-color;
+    font-weight: 800;
+    text-decoration: none;
+    &:hover { background: $text-color; border-color: $text-color; color: $background-color; }
+}
+.button-quiet { background: $background-color; color: $sun-color; }
+
+.band {
+    box-sizing: border-box;
+    max-width: $page-width;
+    margin: 0 auto;
+    padding: 56px $gutter;
+    h2 { margin-bottom: 24px; font-size: clamp(30px, 5vw, 44px); letter-spacing: -0.02em; }
+}
+.split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 350px;
+    gap: 40px 72px;
+    align-items: start;
+    @media (max-width: 860px) { grid-template-columns: minmax(0, 1fr); }
+}
+.prose { font-size: 19px; max-width: 62ch; }
+
+// Embeds
+.bandcamp { display: block; border: 0; width: 350px; height: 588px; margin: 0 0 24px; }
+.videos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: 24px;
+}
+.video {
+    margin: 0 0 8px;
+    iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; background: $raised-color; }
+    figcaption { margin-top: 8px; font-size: 15px; color: $muted-color; }
+}
+.video-vertical { max-width: 350px; iframe { aspect-ratio: 9 / 16; } }
+
+// Contact and press kit
+.email { font-size: clamp(20px, 5vw, 30px); font-weight: 800; }
+.link-list { margin: 0 0 24px; list-style: none; font-size: 19px; a { display: inline-block; padding: 6px 0; } }
+.jump { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-bottom: 40px; a { padding: 8px 0; } }
+.lead-quote { font-size: 28px; line-height: 1.25; }
+.photos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 12px;
+    img { display: block; width: 100%; height: auto; }
+}
+.logos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+    gap: 20px;
+    a { display: flex; align-items: center; justify-content: center; height: 130px; padding: 16px; }
+    img { max-height: 100%; }
+    figcaption { margin-top: 8px; color: $muted-color; }
+    .on-dark { background: #000; }
+    .on-light { background: #fff; }
+}
+.downloads {
+    margin: 0;
+    list-style: none;
+    li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; }
+    a { padding: 7px 0; }
+    span { padding: 7px 0; color: $muted-color; }
+}
+.post-nav {
+    display: grid;
+    gap: 16px;
+    margin-top: 64px;
+    padding-top: 24px;
+    border-top: 2px solid $raised-color;
+    clear: both;
+    a { justify-self: start; }
+    span { display: block; font-size: $small-font-size; color: $muted-color; }
+}
+.post-content > p > iframe { max-width: 100%; }
+iframe.instagram-media { width: 100% !important; min-width: 0 !important; }
+
+// Sound design projects
+.projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr));
+    gap: 32px 20px;
+    margin: 0;
+    list-style: none;
+    a { display: block; font-size: 19px; }
+    img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; margin-bottom: 10px; background: $raised-color; }
+    img[src$=".png"] { object-fit: contain; }
+    span { color: $muted-color; }
+}
+
+// Home: full band / duo pair, and closing quote + booking
+.formats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: 40px 32px;
+    img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+    h3 { margin: 18px 0 6px; font-size: 26px; }
+    p { margin-bottom: 8px; font-size: 18px; }
+}
+.closing {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+    gap: 32px 72px;
+    align-items: start;
+    padding-bottom: 80px;
+    h2 { margin-bottom: 0; font-size: 32px; }
+    blockquote { margin-bottom: 0; }
+}

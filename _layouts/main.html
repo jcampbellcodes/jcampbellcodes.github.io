@@ -1,18 +1,15 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
   {% include head.html %}
 
   <body>
 
-    {% include header_main.html %}
+    {% include header.html %}
 
-
-    <div class="page-content">
-      <div class="wrapper">
-        {{ content }}
-      </div>
-    </div>
+    <main id="content" class="home">
+      {{ content }}
+    </main>
 
     {% include footer.html %}
 

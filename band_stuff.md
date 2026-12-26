@@ -3,6 +3,7 @@ layout: post
 title: band stuff
 description: pseudo-hidden page with stuff for the band
 permalink: /band_stuff/
+hidden: true
 ---
 
 Put together some practicing and scheduling resources for the band.

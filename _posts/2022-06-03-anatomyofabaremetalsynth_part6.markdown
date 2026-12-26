@@ -1,6 +1,6 @@
 ---
 layout: post
-title: ANATOMY OF A BARE-METAL SYNTH, PART 6
+title: "Anatomy of a bare-metal synth, part 6"
 date: 2022-06-03 04:01:00
 description: The final part in the Daisy synth series, covering the (optional) external codecs and audio amplification.
 ---
@@ -23,7 +23,7 @@ But I think it is useful to briefly dig into this abstraction a bit by exploring
 strictly necessary to implement in your application, and we use the provided audio outputs in our actual synth as well to save breadboard real estate.
 
 # Appendix: Digital Audio Exposed on GPIOs
-<br>
+
 
 One option for supplying your own external audio codec fed by Daisy's I2S pins is to get a breadboardable [I2S breakout board](https://learn.sparkfun.com/tutorials/i2s-audio-breakout-hookup-guide). These boards are convenient for prototyping and usually include an onboard audio amplifier so that the output is a ready-to-go amplified
 analog audio signal.
@@ -68,7 +68,7 @@ The breakout board then sends the output of the DAC to an amplifier (whose gain 
 can be hooked up to headphones or a speaker.
 
 # Appendix: Amplifying Analog Audio
-<br>
+
 
 Another important piece of our flow diagram that is abstracted away (this time by the breakout board) is the audio amplification
 stage:
@@ -144,7 +144,7 @@ making the actual circuit.
 
 
 # Wrapping Up
-<br>
+
 
 And that's pretty much it! Now that we have gone through everything with this little synth, I'd like to recap just a bit to go over all the
 points in the system now that we have gone into more detail over the course of these articles.

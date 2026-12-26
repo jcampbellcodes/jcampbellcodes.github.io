@@ -1,6 +1,6 @@
 ---
 layout: post
-title: ANATOMY OF A BARE-METAL SYNTH, PART 2
+title: "Anatomy of a bare-metal synth, part 2"
 date: 2022-05-07 04:01:00
 description: A post about the MIDI input circuitry on a Daisy-based synthesizer.
 ---
@@ -8,7 +8,7 @@ description: A post about the MIDI input circuitry on a Daisy-based synthesizer.
 This is the second part in a series about a bare metal synth. For an introduction to this series, see [the previous post](/2022/04/30/anatomyofabaremetalsynth_part1.html).
 
 ### MIDI Circuitry
-<br>
+
 
 The first section of our synth circuit deals with MIDI input. MIDI will be routed from some external
 source -- could be a keyboard MIDI controller, a sequencer, or a series of hardwired buttons.
@@ -56,7 +56,7 @@ that can print out temperature values at a regular rate over UART can be a good 
 get started.
 
 # I2C
-<br>
+
 For a visual example, here is the Phillips spec for the I2C protocol. I2C has two signals connecting
 the peripherals -- a data line and a clock line.
 
@@ -70,7 +70,7 @@ offers an integrity check for the data line. The use of a clock line defines I2C
 protocol.
 
 # UART
-<br>
+
 
 A simpler mechanism for communciation involves only one signal: [UART](https://learn.sparkfun.com/tutorials/serial-communication/all#uarts), the universal asynchronous transmitter/receiver.
 
@@ -89,7 +89,7 @@ UART is most commonly used as a mechanism for transmitting characters, which is 
 hook up a remote "terminal" to a bare metal device for sending commands and receiving text output back. However, UART can also send other types of data packets, which brings us back to MIDI at last...
 
 # MIDI can be transmitted over UART
-<br>
+
 Our 5 pin MIDI DIN connector is really a special type of UART that sends and receives MIDI packets.
 There are other ways (transport mechanisms) to transmit MIDI such as USB and Bluetooth, which have advantages over the MIDI DIN approach, but are more complicated. And as long as retro synths are
 popular, 5 pin MIDI will still have a use in music tech.
@@ -100,7 +100,7 @@ data packets sent over a single UART line at a baud rate of 31250. For an in-dep
 Now let's get back to the circuit!
 
 # MIDI in Context
-<br>
+
 Here is the Daisy synth on a breadboard again, this time with the MIDI circuit circled in red.
 
 <figure>
@@ -112,7 +112,7 @@ We said before that MIDI is just a single UART line -- why isn't it just one wir
 we connect right into the Daisy? What is all the other stuff in that circle?
 
 # MIDI Optoisolator Circuit
-<br>
+
 It turns out the MIDI spec dictates not only the MIDI data itself, but also the 
 circuitry used to connect MIDI devices together. Technically, you physically could connect one MIDI
 device to another directly, but this would be a bad idea, because this direct electrical
@@ -143,6 +143,6 @@ an electrical signal in order to avoid a direct electrical connection between th
 MIDI devices. A neat solution!
 
 # Next up: UART Driver
-<br>
+
 To cap it off, we can see in the breadboard picture that the teal wire coming out of the little black
 optoisolator IC is what goes into the Daisy. (The red wire is +5V (powering the chip) and the black one is connected to ground) The Daisy pin which that teal wire is connected to is the UART Rx (receive) pin, which hooks up to the UART driver. More info on that coming up next!

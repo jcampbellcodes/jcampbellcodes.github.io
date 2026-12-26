@@ -1,6 +1,6 @@
 ---
 layout: post
-title: C++ GAME AUDIO ENGINE PART 1 - MULTITHREADED ARCHITECTURE
+title: "C++ game audio engine, part 1: Multithreaded architecture"
 date: 2017-03-17 21:01:00
 description: The first in a short series about designing game audio engines in C++.
 ---
@@ -17,7 +17,7 @@ There is a lot of gunk that goes on internally to make a game programmer feel li
 
 <br>
 # How To Start Up A std::thread
-<br>
+
 There are many ways to skin this cat, so before talking about the architecture of the engine I want to go over my approach to configuring threads in this scenario. I like it because the locking is very contained; we will be using a special ring buffer whose pop and push methods have mutex locks around the data reads and writes of command objects, so each thread can safely submit commands and read commands knowing the data won't become compromised. For example, here is the pop of a ring buffer, used to check for command reads:
 
 {% highlight c++ %}
@@ -113,10 +113,9 @@ SoundEngine::SoundEngine()
  
 <br>
 ## DEFINING RESPONSIBILITIES
-<br>
-<br>
+
 # Game Side
-<br>
+
 Before worrying about the nitty gritty of the audio thread, I found it helpful to start with the high-level API and start to decide which systems really should be on the game side so I could have a clear path forward when getting into internal resource management. The largest visible game thread entity should be some sort of seemingly monolithic class that the user queries for loading scripts and audio files as well as retrieving handles to audio resources at run time; I called this singleton SoundEngine. Internally, SoundEngine initializes the audio thread, facilitates communication between game and audio threads via ring buffers, and offers access for the user to request file loads, which goes to the audio thread and to the file thread under the wrapper.
 
 
@@ -130,7 +129,7 @@ Before worrying about the nitty gritty of the audio thread, I found it helpful t
 Finally, I decided to keep a priority table on the game side to keep track of active sound calls and know immediately (without asking the audio thread for permission and waiting) whether a sound call should be allowed to be played or if it should kick out a currently active sound call.
 <br>
 # Audio Side/File Side
-<br>
+
 The meat of your audio engine lives (unsurprisingly) on the audio thread. The most important objects are Playlists, which are basically objects initialized with a collection of sounds and another collection of timer commands to process these sounds once the Playlist has been started (more on the timer queue later). These are what make your engine powerful, and they require some of the most complicated architecture to make them flexible and generic.
 
 I’ll write a more in-depth post about Playlists in the future, but they are important to our discussion because they are essentially the audio side doppelgangers of SoundCalls on the game side. When a SoundCall’s Pan method is called, for example, and given a parameter of -1.0f (panned all the way to the left), a pan command is sent over the wire via the SoundEngine’s ring buffers and the associated Playlist instance pans all its associated sounds to the left.
@@ -152,5 +151,5 @@ Then the loaded state of the audio file is baked into the null state of the node
 So far, I have not found a need for any complex architecture on the file thread itself; since its only jobs are to load audio files and attach pointers of them to buffer nodes, I have been fine with just accepting load commands on the file thread's main loop and sending them to static support methods.
 <br>
 # CONCLUSION
-<br>
+
 I felt this was the best way to break the ice of this post series about audio engine development, since even simple multithreading can be a bit of a mind-bending topic at times and I was able to introduce many of the larger decisions in the design of this engine via this context. In the future, I will go into detail about writing the script engine, efficiently supporting a multitude of channel configurations and sample rates in audio files, writing custom DSP effects, using encryption to avoid internal string comparisons, and more. If you have any questions or corrections, please let me know! Part 2 is about factories and pools, which are great for organizing your memory management. Thanks for reading.

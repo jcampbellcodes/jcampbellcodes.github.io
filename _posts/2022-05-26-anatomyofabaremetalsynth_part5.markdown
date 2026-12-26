@@ -1,6 +1,6 @@
 ---
 layout: post
-title: ANATOMY OF A BARE-METAL SYNTH, PART 5
+title: "Anatomy of a bare-metal synth, part 5"
 date: 2022-05-26 04:01:00
 description: A post covering the audio codec on the Daisy synth.
 ---
@@ -37,7 +37,7 @@ But in short, we need a way to get those discrete audio values to the digital-to
 
 
 # Serial Audio Interface
-<br>
+
 
 The serial audio interface in an embedded system is the way by which software and hardware from elsewhere in the system can request or send
 audio samples to pins connected to the audio ADC or DAC, respectively. 
@@ -61,7 +61,7 @@ But before we dive further into the mechanics of the communication, we should ta
 serial communications protocols -- in this case, we will configure the SAI to output our audio data in I2S protocol, but it can also be configured for PCM, TDM, SPIDIF, AC' 97, and others.
 
 # Inter-IC Sound (I2S)
-<br>
+
 
 Inter-IC Sound (developed by Phillips) is a serial communication protocol just like the ones we discussed before such as I2C and UART, but some of its properties such as
 reliable clocking, word select, and simplicity make it ideal for dealing with multichannel, high rate audio signals. 
@@ -81,7 +81,7 @@ The protocol is made up of:
 With that background, let's take a look at how the Daisy configures the STM32 SAI to take our audio samples and output them as an I2S signal.
 
 # Daisy Audio Handler Structure
-<br>
+
 
 There are several layers that the Daisy library uses to send our audio to the SAI. 
 - At the topmost level, we have a handle to the "DaisySeed" object
@@ -91,7 +91,7 @@ There are several layers that the Daisy library uses to send our audio to the SA
 
 
 # How Daisy Configures the SAI
-<br>
+
 
 We interact with these layers by simply calling the Init function on the Daisy seed:
 
@@ -136,7 +136,7 @@ Next up is to discuss the process of transporting audio samples with our configu
 
 
 # Transporting I2S using DMA
-<br>
+
 
 The part of our program that ultimately tells the DAC that we are ready for it to start requesting audio samples is:
 
@@ -159,7 +159,7 @@ The HAL is set up to call predefined interrupt service routines when the DAC req
 When these interrupts are called, it means we need to populate audio samples in `buff_tx_` that will be transmitted by the SAI.
 
 # Next Up
-<br>
+
 
 And that sums up how the digital audio makes it from our program to the outside world! In the next and final article, we will discuss
 the last stages of the synthesizer, how the I2S audio from the SAI reaches the DAC and optionally the headphone amplifier.

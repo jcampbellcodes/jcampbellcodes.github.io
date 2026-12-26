@@ -1,6 +1,6 @@
 ---
 layout: post
-title: CONVOLUTION REVERB PART 2 - DIRECT-FORM CONVOLUTION
+title: "Convolution reverb, part 2: Direct-form convolution"
 date: 2017-06-12 19:15:00
 description: Second part in a series about convolution reverb.
 ---

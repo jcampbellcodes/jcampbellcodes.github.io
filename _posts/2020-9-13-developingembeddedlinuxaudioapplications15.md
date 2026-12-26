@@ -1,6 +1,6 @@
 ---
 layout: post
-title: EMBEDDED LINUX AUDIO BOARD BRINGUP
+title: "Embedded Linux audio board bringup"
 date: 2020-9-13 04:01:00
 description: Discusses writing an embedded Linux image designed for audio development with Buildroot and Raspberry Pi.
 ---
@@ -28,7 +28,7 @@ And finally, to cast a wider net, I'm going to take a break from the Beaglebone 
 Linux system and toolchain made using Buildroot. Let's start!
 
 # Materials
-<br>
+
 
 - [Raspberry Pi](https://www.raspberrypi.org/products/raspberry-pi-4-model-b/) (I used the Raspberry Pi 4 model B, but should work with all of them)
 - Raspberry Pi 5v power adapter
@@ -48,7 +48,7 @@ Linux system and toolchain made using Buildroot. Let's start!
 </figure>
 
 # What will we be building?
-<br>
+
 
 Similar to the [last article](/2020/07/01/developingembeddedlinuxaudioapplications.html), we will be cross-compiling the little ALSA toy program `booper`, but this time we will also be building our own cross compile toolchain,
 root filesystem, kernel image, and bootloader as well. Last time we used Debian's multiarch tools and relied on the "out of the box" Debian image provided by Beagleboard.org, but this approach
@@ -60,7 +60,7 @@ has several advantages over that:
 Note that this article will just output audio via the headphone jack rather than via I2S pins.
 
 # Get and Configure Buildroot
-<br>
+
 
 All of the components needed to create a custom embedded Linux can be created by hand -- the [cross compiler](https://crosstool-ng.github.io/),
 [root filesystem](https://tldp.org/HOWTO/Bootdisk-HOWTO/buildroot.html), [bootloader](https://github.com/u-boot/u-boot),
@@ -83,7 +83,7 @@ cd buildroot
 Then before anything else, make sure you download all the dependencies as enumerated in the [Buildroot docs](https://buildroot.org/downloads/manual/manual.html#requirement-mandatory). 
 
 # Configure for Raspberry Pi 4 64-bit
-<br>
+
 
 Now that you've got the Buildroot repo, you can begin configuring it to build images that are compatible with your board.
 You could in theory do this all by hand, but luckily most boards (including both the Raspberry Pi and BeagleBone) have "default 
@@ -111,7 +111,7 @@ A good area to check out when starting a new project is the board-specific readm
 repo. For Raspberry Pi, you can find that at `board/raspberrypi4-64/readme.txt`.
 
 ## Buildroot menuconfig
-<br>
+
 
 Configuring Buildroot is done with a tool known as `Kconfig` (invoked using `make menuconfig` on the command line). This is a 
 useful interface to get familiar with because many open source tools for Linux systems use this same tool for writing
@@ -125,7 +125,7 @@ make menuconfig
 > As a side note, you can customize individual projects that Buildroot builds separately such as the kernel, U-Boot, Barebox, etc. Run `make help` to see which ones you can choose from.
 
 # Customize Config to Work With ALSA
-<br>
+
 
 The first round of configuration to do is to open `menuconfig` and make sure that the ALSA utils and libraries that we need 
 will be included on the target device.
@@ -235,7 +235,7 @@ in order to get audio to work on the Pi.
 Before getting into those customizations, there is a question we should answer...
 
 # How does an embedded Linux system start up?
-<br>
+
 
 There are [other](https://en.wikipedia.org/wiki/Linux_startup_process), [better](https://buildroot.org/downloads/manual/manual.html#_init_system) resources that explain in general how embedded systems bootstrap themselves. For our purposes, it may
 suffice that a special program known as a "bootloader" is compiled for the board and executed, which loads the Linux kernel and device tree. The kernel then initializes itself, mounts our root filesystem, and runs an `init` program. 
@@ -243,7 +243,7 @@ suffice that a special program known as a "bootloader" is compiled for the board
 This `init` program is the hook where you can add initialization scripts, such as which kernel modules to load and which background daemons to run (either standard ones or applications that you have written). Buildroot offers several different `init` programs, such as BusyBox, SysV, and systemd, which all have different mechanisms for how you add your own custom logic. We will be using the default in Buildroot, which is the Busybox `init`.
 
 # How does Busybox init work?
-<br>
+
 
 [Busybox `init`](https://unix.stackexchange.com/questions/59018/create-and-control-start-up-scripts-in-busybox) is configured at the top level via a file located at `/etc/inittab`. This script allows us to fire off background
 programs called [daemons](https://en.wikipedia.org/wiki/Daemon_(computing)) at various points in the boot process and configure
@@ -255,7 +255,7 @@ This script also, by convention, calls user-defined boot scripts that we can use
 kernel module, we will generate a shell script named `/etc/init.d/S35audio`.
 
 # How do we enable a kernel module?
-<br>
+
 
 The script itself will simply call `modprobe snd_bcm2835`. `modprobe` is a Linux command that tells the kernel to load 
 externally compiled [Kernel Modules](https://wiki.archlinux.org/index.php/Kernel_module). There may be other modules you
@@ -264,7 +264,7 @@ want to load, like the USB audio module; you can check out the available audio-r
 
 
 # Board Specific Build Scripts
-<br>
+
 
 With that background in mind, we have to find a way to tell Buildroot how to put these scripts in place for us. 
 Turns out there is are [options in the Buildroot config](https://buildroot.org/downloads/manual/manual.html#rootfs-custom) to specify scripts to be run during the build process, generally called `post-build.sh` or `post-image.sh` depending on where in the 
@@ -273,7 +273,7 @@ the existing `board/raspberrypi/post-build.sh` and `board/raspberrypi/post-image
 the customizations we want.
 
 # Post Build Script
-<br>
+
 
 The first script to edit is `post-build.sh`, which is run after the compilation of the components but before an SD card image is 
 created. This is the hook we want for generating the init scripts, because we can generate the init scripts to be inserted into
@@ -315,7 +315,7 @@ This creates both the executable S35audio init script that adds the kernel modul
 See the linked docs for more info about ALSA config files.
 
 # Post Image Script
-<br>
+
 
 The next script to edit is `post-image.sh`, which is run [after the SD card images have been created](https://buildroot.org/downloads/manual/manual.html#_customization_emphasis_after_emphasis_the_images_have_been_created) by Buildroot. We can use this hook to edit the [config.txt](https://www.raspberrypi.org/documentation/configuration/config-txt/) file that the Raspberry Pi
 uses to pass parameters to the [device tree](https://www.raspberrypi.org/documentation/configuration/device-tree.md). (More on device trees in the next article.) 
@@ -332,7 +332,7 @@ __EOF__
 {% endhighlight %}
 
 # Initial Build
-<br>
+
 
 Now it's time to actually build the images and cross compile toolchain! Get ready to go make lunch or something, since this
 build will probably take at least an hour.
@@ -355,7 +355,7 @@ For more info on what to expect in the `output` dir, see the section in the [Bui
 
 
 # Cross Compile ALSA Toy
-<br>
+
 
 Now you can use the cross compiler generated by Buildroot by adding it to the PATH and passing the compiler prefixes to 
 the alsa-sweep Makefile. See more in the first article for info on this program -- in short, it outputs some siren-y bloops
@@ -381,7 +381,7 @@ file booper # should indicate an aarch64 executable
 
 
 # Deploy Program Using Root Filesystem Overlay
-<br>
+
 
 Now that we have our cross-compiled program on hand, we need to tell Buildroot to include it in the image that we will deploy
 to the Pi. This can be done using our root filesystem overlay; we will create a structure of folders and files that we want to be copied over the root filesystem by Buildroot. One logical place to put this is under the Raspberry Pi directory; if we wanted
@@ -412,7 +412,7 @@ From here, you can run `make` again. And don't worry, since this is just an addi
 the build should be much quicker (a few seconds).
 
 # Run "booper" on startup
-<br>
+
 
 The last thing I want to mention before sending this image to the board is how you could run the `booper` program
 as a "startup tone" that runs once whenever the Pi is powered on. 
@@ -428,7 +428,7 @@ __EOF__
 {% endhighlight %}
 
 # Put the Image On Your Board
-<br>
+
 
 Now you need to flash your self contained Linux system on an SD card that you'll insert into the Pi! There are commands
 for flashing SD cards on the command line (such as `dd`), however they are a little annoying and can be risky. They don't
@@ -448,7 +448,7 @@ thanks to the `genimage` scripts in the Raspberry Pi board support package.
 Now that the SD card is ready to be inserted into the Pi, there is one last part to figure out...
 
 ## How To Connect To the Board
-<br>
+
 
 Unless you enabled SSH / networking in the Buildroot config, you'll have to connect via [UART](https://learn.sparkfun.com/tutorials/serial-communication/uarts) to be able to talk to your Pi with a console!
 
@@ -480,7 +480,7 @@ sudo screen /dev/tty.usbserial-AB0JTTYI 115200
 {% endhighlight %}
 
 # Run the bloops
-<br>
+
 
 Now you should be ready to insert the SD card and power up the Pi! Here are the steps:
 
@@ -501,7 +501,7 @@ applications for custom Linux systems. In the next article I'll be going back to
 device trees, communication protocols, and how outputting audio over I2S works in embedded systems.
 
 # Acknowledgements
-<br>
+
 
 Thanks Archie3D from TheAudioProgrammer Discord for the tips on enabling the BCM2835 audio kernel module with the 
 BusyBox init scripts as well as a simple ALSA config file.

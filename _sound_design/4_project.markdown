@@ -3,6 +3,7 @@ layout: post
 title: Evie's Tale
 description: Solo Project
 img: /img/sound_design/evie.png
+thumb: /img/web/sound/evie.jpg
 ---
 
 This game never progressed art-wise past programmer art, but I feel it is reel-worthy due to the adaptive soundtrack and SFX.

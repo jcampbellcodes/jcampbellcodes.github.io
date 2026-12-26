@@ -1,18 +1,16 @@
+<a class="skip-link" href="#content">Skip to content</a>
 <header class="site-header">
-
-
-  <div class="wrapper" style="text-align: center;">
-
-    <nav class="site-nav">
-
-    <!-- <a class="page-link" id="nav2" href="{{ site.baseurl }}/about">whoami</a> -->
-    <a class="page-link" id="nav4" href="{{ site.baseurl }}/about">bio</a>
-    <a class="page-link" id="nav4" href="{{ site.baseurl }}/music">listen</a>
-    <a class="page-link" id="nav3" href="{{ site.baseurl }}/"> <img class="site-logo" src="{{ site.baseurl }}/img/logo1.png"></a>
-    <a class="page-link" id="nav5" href="{{ site.baseurl }}/contact">contact</a>
-    <a class="page-link" id="nav1" href="{{ site.baseurl }}/blog">blog</a>
-  </nav>
-
+  <div class="site-header-inner">
+    <a class="site-mark" href="{{ site.baseurl }}/">
+      {% if page.url == "/" %}<img class="site-mark-deer" src="{{ site.baseurl }}/img/web/deer-white.png" alt="Home" width="52" height="60">
+      {% else %}<img src="{{ site.baseurl }}/img/web/logo-white.png" alt="Jack Campbell &amp; the Head Mess, home" width="800" height="303">{% endif %}
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="{{ site.baseurl }}/about/"{% if page.url == "/about/" %} aria-current="page"{% endif %}>Bio</a>
+      <a href="{{ site.baseurl }}/music/"{% if page.url == "/music/" %} aria-current="page"{% endif %}>Listen</a>
+      <a href="{{ site.baseurl }}/#shows">Shows</a>
+      <a href="{{ site.baseurl }}/contact/"{% if page.url == "/contact/" %} aria-current="page"{% endif %}>Contact</a>
+      <a href="{{ site.baseurl }}/blog/"{% if page.url == "/blog/" or page.collection == "posts" %} aria-current="page"{% endif %}>Blog</a>
+    </nav>
   </div>
-
 </header>

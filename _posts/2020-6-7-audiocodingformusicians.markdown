@@ -1,12 +1,12 @@
 ---
 layout: post
-title: HOW TO GET INTO AUDIO CODING AS A MUSICIAN
+title: "How to get into audio coding as a musician"
 date: 2020-6-7 16:01:00
 description: Audio coding can be a rewarding field for musicians, and this post gives an overview of the field and how to get started.
 ---
 
 ## What is audio programming?
-<br>
+
 
 A few weeks ago, I gave a short talk for the Sound Recording Technology program at my ~alma mater~ DePaul University which gave an 
 overview of the world of audio programming. I had wanted to do this for some time because audio programming
@@ -26,7 +26,7 @@ such as audio plugin or digital guitar effects pedals developers tend to be smal
 competent in all three of these areas.
 
 # Applications Focus
-<br>
+
 
 Audio applications engineers generally are the folks who most directly make audio products. They use frameworks/software development kits (SDKs) 
 such as JUCE to make DAWs, audio plugins, or standalone audio apps or Wwise to program generative music, spatialized sound effects, or dynamic
@@ -36,7 +36,7 @@ This speciality also usually involves a fair amount of GUI (graphical user inter
 waveform editing tools, or audio visualizations. 
 
 # Systems Focus
-<br>
+
 
 Audio systems engineers generally write software that is not "user facing" in a direct way. For example, these folks might be the developers of JUCE or Wwise;
 they write performant and easy-to-use software libraries that runs on many different platforms, and the audience for their work is generally audio
@@ -48,7 +48,7 @@ the minutae of audio technology: they may have to implement systems to a spec li
 there are no more excuses to hand-wave over the more grizly details of these technologies like you can get away with in most audio engineering disciplines.
 
 # DSP Focus
-<br>
+
 
 Audio digital signal processing (DSP) as a discipline in the current context is all about creating or optimizing audio algorithms that run in audio products. 
 DSP is a field of mathematics (spanning much wider than just digital audio signals) rather than a subset of programming. Thus this specialization, compared to the other
@@ -63,13 +63,13 @@ bright bookworm that can make an impressive portfolio or are looking to employ y
 
 
 # Other Music Software Careers
-<br>
+
 
 The above specializations involve a fair amount of programming, usually in C or C++. There are two other technical audio software specializations I'd like to mention
 that can be equally as rewarding for musically inclined folks and involve less programming overall than a strictly "audio programming" position.
 
 # Audio Quality Assurance (QA)
-<br>
+
 
 This speciality is meant for audio engineers that are very detail oriented and generally have very solid ears. These engineers do things like:
 
@@ -80,7 +80,7 @@ This speciality is meant for audio engineers that are very detail oriented and g
 Audio engineers tend to have a lot of the skills required for this role and should use job listings to fill in the gaps and become qualified.
 
 # Virtual Instrument Sound Design
-<br>
+
 
 The name of this position can be a little misleading -- usually, audio engineers looking to get into "sound design" are the folks who record, mix, and master
 sound effects and dialogue for games and movies. This role is not that, and the job pool is less overcrowded than a regular "sound design" role. Virtual instrument sound 
@@ -92,7 +92,7 @@ in a language like C or C++.
 
 
 ### Why get into audio programming?
-<br>
+
 
 Many audio-technology-inclined students don't realize that this is a path they could  pursue because software development has a reputation 
 for being a complicated and grueling field with a sharp startup cost. The reason I'm making this post is to let you know that should not 
@@ -108,7 +108,7 @@ less glory, and for some, less satisfaction than playing or producing music. But
 beep and boop, this may be the field for you.
 
 ### How to Get Started
-<br>
+
 
 There are a million ways to get into programming, so I'm just going to give my take as someone who pursued a music education and ended up
 audio programming full time. First, before anything audio specific, you need to just learn programming in general! It will likely be awhile
@@ -117,7 +117,7 @@ but I'm mentioning that in order to set your expectations. Learning programming 
 to pull off in a week or even a month.
 
 #### Learn Programming First
-<br>
+
 I started off with the Python programming language, using the book "Learn Python the Hard Way". This book was great for people with no prior
 programming knowledge because it gets you acquainted with skills that are useful in all programming languages (language constructs as well as
 getting comfortable with the command line and writing/running programs). I had the benefit of starting my path while still in my undergrad, so
@@ -137,7 +137,7 @@ for-loops, function definition syntax, etc. At that point, you will have enough 
 knowledge.
 
 #### Get Some Direction
-<br>
+
 It was also extremely helpful for me to have a "checklist" to guide my studies and keep myself honest. When I started college, I looked at a job
 listing for Universal Audio (where I ended up working after graduating) and just noted down all the requirements, using it as a "personal syllabus"
 to determine the skills I needed to acquire to be able to work at an audio company. It's easy to get lost at all the forks in the road when learning
@@ -146,7 +146,7 @@ end goal is a great way to stay on track. I have attached some examples at the b
 but the specific/in-depth ones about which technologies and skills to learn can be very helpful.
 
 #### Do Some Projects
-<br>
+
 Once you learn enough programming to be dangerous (as described above), projects are an invaluable way to forward your programming journey,
 and that's where you want to get audio-specific. Projects will teach you problem solving and give you an intuitive understanding of *why* 
 certain audio-specific rules of thumb exist. There's no better way to learn than the hard way! 
@@ -157,7 +157,7 @@ considerations (real-time, low level programming for interactive applications) f
 there has been an increase in the area of audio programming resources and evangelization, but it still lags far behind the video game community.
 
 # Some project ideas:
-<br>
+
 - Writing audio plugins for all the basic algos, like delay, reverb, EQ, compression, using a framework like JUCE
 - Doing a "game jam" (working with a team to make a video game in a short period of time) and implement all the audio functionality for the game
 - Build a digital guitar pedal using a Bela kit, or a regular Beaglebone/Raspberry Pi
@@ -165,7 +165,7 @@ there has been an increase in the area of audio programming resources and evange
 - Write a WebAudio DSP effect for a webpage or HTML5 based game
 
 # Some Books
-<br>
+
 
 For good measure, here are some books that likely will prove helpful in your journey:
 <br>
@@ -200,7 +200,7 @@ For good measure, here are some books that likely will prove helpful in your jou
 
 
 ### In Closing
-<br>
+
 Hopefully this article gave you some ideas or insight about what audio software development is like and how to get into it. I think the field can be isolated, and generally
 I see music people who are just starting out say they had no idea it was an option, and that's why I wanted to advocate for it. It's not for everyone (either due to computer
 chops or interest!) but it is worth consideration if you are technically and musically minded -- you might find a new aspect to your passion!
@@ -210,13 +210,13 @@ Feel free to reach out if you have any questions (or suggestions for this articl
 
 
 ## Example Job Listings
-<br>
+
 
 As mentioned, here are a few example job descriptions I grabbed from some music companies. They can give an idea of the skills needed for
 each discipline of audio software engineering. They aren't perfect or all-inclusive, but it should give you an idea!
 
 # Audio Systems Software Engineer (Native)
-<br>
+
 
 The ideal candidate will have extensive experience with audio programming in C++, DSP, instrument plugins (VST/AU/AAX), cross-platform development, disk streaming, MIDI, UI implementation, and an understanding of current music market conditions and demands.
 
@@ -272,7 +272,7 @@ JavaScript, Python and bash scripting.
 
 
 # Audio Systems Software Engineer (Embedded)
-<br>
+
 
 Responsibilities will include understanding product feature development, systems design, performance tuning, board bring up, and driver development.
 
@@ -309,7 +309,7 @@ Required Skills & Experience:
 · Linux image building using YOCTO
 
 # Audio DSP Algorithm Engineer
-<br>
+
 
 Required Skills and Experience:
  A passion and interest in music and audio.
@@ -349,7 +349,7 @@ Principal Duties and Responsibilities:
  Collaboration with product management, SQA, customer support, and marketing.
 
 # Audio QA Engineer
-<br>
+
 (Example from a Universal Audio posting)
 
 Universal Audio is looking for a quality assurance engineer to test UA virtual instruments software from inception through shipping, running numerous tests, recording and tracking bugs and validating fixes. Use your expert knowledge of audio recording to help flesh out the test grid, validate audio workflow and insure that our products ship with the highest quality possible. This position will test hardware/software integration including compatibility with various PC and Mac Operating systems, computer hardware, popular DAWs and plug-in formats.  
@@ -385,7 +385,7 @@ Requirements
 
 
 # Virtual Instrument Sound Designer
-<br>
+
 
 Overall responsibility: Program next-generation sample products for Kontakt engine
 

@@ -3,6 +3,7 @@ layout: post
 title: Tots' Life
 description: Tots Team
 img: /img/sound_design/totslife.png
+thumb: /img/web/sound/totslife.jpg
 ---
 
 Tots' Life was a kids game made by Tots Team that we showed at the IndyPopCon as a student project from DePaul University.

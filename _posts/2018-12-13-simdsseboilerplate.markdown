@@ -1,12 +1,12 @@
 ---
 layout: post
-title: GETTING STARTED WITH SIMD INTRINSICS
+title: "Getting started with SIMD intrinsics"
 date: 2019-01-24 21:01:00
 description: This post enumerates some of the considerations for writing SIMD intrinsics in C++.
 ---
 
 ## What is SIMD?
-<br>
+
 SIMD has a long and storied history in DSP. It stands for `single instruction, multiple data`
 and started to be used in DSPs in the 1980s to speed up processor hungry operations like
 convolution, the FFT, and FIR filtering. The basic idea is that a single specialized register
@@ -23,9 +23,9 @@ special design considerations to be effective. Luckily, some of the significant 
 used to make SIMD-friendly code also make your code more cache friendly.
 
 ## How do I use it?
-<br>
+
 # Lazy Approach: Auto-Vectorization
-<br>
+
 One can take advantage of SIMD in many different ways. Sometimes you even get it for free
 when your compiler performs *auto-vectorization*. So if you write code that happens to be
 "embarrassingly parallel" at the instruction level, your compiler may actually generate
@@ -36,7 +36,7 @@ output each time you compile after a small change. And at that point, you might 
 be more intentional about writing your algo with SIMD.
 <br>
 # Usual Best Approach: Wrapper Libraries and Code Generation
-<br>
+
 Another approach to using SIMD is using SIMD wrapper libraries. This is great for more
 consistent, broad strokes, intentional SIMD code. Wrapper libraries can range from 
 math libraries that just use SIMD under-the-hood to libraries that swap out your primitive
@@ -52,7 +52,7 @@ neat -- you write C-like code and the tools output SIMD instructions from them. 
 useful, though I don't know much about them. 
 <br>
 # Most Flexible Approach: Intrinsics (or Inline Assembly)
-<br>
+
 Here is the one I plan to discuss. SIMD boils down to platform specific code. At the end of
 the day, the most predictable and powerful way to write SIMD code is using those
 platform specific instructions or compiler intrinsics (thin wrappers over inline assembly).
@@ -75,7 +75,7 @@ inline assembly. In audio, this is usually the innermost loop of an expensive DS
 a code-base where SIMD wrappers were used everywhere else.
 <br>
 # If you decide to use SIMD intrinsics, where do you start?
-<br>
+
 Raw intrinsics at the application level make sense when you have something like this:
 
 {% highlight c++ %}
@@ -114,7 +114,7 @@ iterative approach in the conversion to SIMD intrinsics.
 
 <br>
 # First Iteration: A "Naive SIMD" Approach
-<br>
+
 Now before you start hacking the intrinsics into the algorithm, make sure to
 create a backup of your code. Making a branch in your VCS is a good idea,
 and you also may find it convenient to `#ifdef` your old code above the new 
@@ -168,7 +168,7 @@ converting to SIMD. The filter kernel is reversed and stored in SIMD registers b
 the actual convolution takes place.
 <br>
 # Second Iteration: Time To Obfuscate
-<br>
+
 
 Once you have a basic idea of the implications or restructuring your algorithm
 to use SIMD intrinsics, it is time to make some more invasive changes. Here,
@@ -236,11 +236,11 @@ more. :)
 
 <br>
 ## Other Design Considerations
-<br>
+
 
 <br>
 # Operate on aligned data 
-<br>
+
 
 Mentioned above, loading *aligned* data into SIMD registers is very important. SSE 
 intrinsics have unaligned versions of loads and stores, but they usually
@@ -251,7 +251,7 @@ the defaults), you are looking at undefined behavior, and usually a segfault.
 
 <br>
 # Minimize loads/stores 
-<br>
+
 One technique to remember with SIMD intrinsics is to do as much computation and
 SIMD sugar between loads and stores into SIMD registers. It can be difficult and involve
 reworking the logic of your algorithm signficantly, but try to call the `_mm_store` and 
@@ -259,7 +259,7 @@ reworking the logic of your algorithm signficantly, but try to call the `_mm_sto
 
 <br>
 # Restructure "Array of Structures" to "Structure of Arrays"
-<br>
+
 
 This is one concept that will feel the most unnatural in a C-like language.
 We are trained in OOP that objects should represent a single-entity with
@@ -270,7 +270,7 @@ where the real component is multiplied with the imaginary component:
 
 <br>
 # Array of Structures
-<br>
+
 {% highlight c++ %}
 struct complex_num
 {
@@ -293,7 +293,7 @@ value.
 
 <br>
 # Structure of Arrays
-<br>
+
 {% highlight c++ %}
 struct complex_nums
 {
@@ -316,7 +316,7 @@ with knowledge of how it is actually processed.
 
 <br>
 # Conclusion
-<br>
+
 This article showed some practical considerations when writing C++ code with
 SIMD intrinsics. They can be a powerful tool, but should be used only in small 
 doses. Prefer SIMD wrapper libraries for the majority of a codebase that requires

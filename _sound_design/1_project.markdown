@@ -3,6 +3,7 @@ layout: post
 title: That Blooming Feeling
 description: Tots Team
 img: /img/sound_design/thatbloomingfeeling.png
+thumb: /img/web/sound/thatbloomingfeeling.jpg
 ---
 
 I worked on the music and sound design for this game in Unity over the course of a few months. It includes a semi-procedural singing system and the musical instrumentation is tied to the state of the environment.

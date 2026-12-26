@@ -1,6 +1,6 @@
 ---
 layout: post
-title: CONVOLUTION REVERB PART 3 - FAST CONVOLUTION
+title: "Convolution reverb, part 3: Fast convolution"
 date: 2017-06-25 15:14:00
 description: Third part in a series about convolution reverb.
 ---
