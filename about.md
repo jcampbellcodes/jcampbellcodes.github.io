@@ -45,6 +45,10 @@ The group's latest release, Head Mess Sessions, is a DIY entry recorded in the H
 </center>
 
 <center>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/WASTw83w_wI?si=BfukBiTRXikntG0M" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</center>
+
+<center>
 <h1>Duo Live</h1>
 </center>
 <br>
