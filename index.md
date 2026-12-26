@@ -34,7 +34,7 @@ permalink: /
 <div>
 <img src="/img/web/jc_duo_1.jpg" width="1000" height="665" loading="lazy" alt="The duo sitting outdoors among pine trees with a clarinet and an acoustic guitar">
 <h3>Duo</h3>
-<p>Jack and Emily Wangler on guitar, clarinet and sax, for smaller rooms.</p>
+<p>Jack and Emily Campbell on guitar, clarinet and sax, for smaller rooms.</p>
 <p><a href="/music/#duo">Watch the duo</a></p>
 </div>
 </div>

@@ -23,5 +23,5 @@ description: Live videos and studio recordings from Jack Campbell & the Head Mes
 
 <section markdown="0">
 <h2 id="duo">Duo live</h2>
-{% include video.html id="ucswXrQHifE" start="23" vertical=true title="One Day At A Time, with Emily Wangler" %}
+{% include video.html id="ucswXrQHifE" start="23" vertical=true title="One Day At A Time, with Emily Campbell" %}
 </section>

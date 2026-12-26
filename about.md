@@ -20,7 +20,7 @@ description: Bio, press quotes, photos, logos, live video and downloads for Jack
 </div>
 
 <h2>Duo live</h2>
-{% include video.html id="ucswXrQHifE" start="23" vertical=true title="One Day At A Time, with Emily Wangler" %}
+{% include video.html id="ucswXrQHifE" start="23" vertical=true title="One Day At A Time, with Emily Campbell" %}
 
 <h2 id="press">Press</h2>
 <blockquote><p>"yeah, this is a cool song"</p><footer>Joseph Fink, <a href="https://youtu.be/2DQ1-AAcnM4?t=1196">Welcome to Night Vale</a></footer></blockquote>
